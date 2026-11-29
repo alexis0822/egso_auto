@@ -3,7 +3,7 @@ import { useReveal } from '../hooks/useReveal'
 const steps = [
   {
     title: 'Cuéntanos qué necesitas',
-    body: 'Vehículo, servicio y pueblo — lo que tengas a mano. Todo es opcional.',
+    body: 'Completa vehículo, servicio y pueblo para armar tu mensaje de cotización.',
   },
   {
     title: 'Abre WhatsApp',

@@ -2,6 +2,7 @@ import { Contact } from './components/Contact'
 import { Gallery } from './components/Gallery'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
+import { Offer } from './components/Offer'
 import { Process } from './components/Process'
 import { QuoteForm } from './components/QuoteForm'
 import { Services } from './components/Services'
@@ -16,6 +17,7 @@ export default function App() {
       <main>
         <Hero />
         <Services />
+        <Offer />
         <Gallery />
         <Process />
         <QuoteForm />

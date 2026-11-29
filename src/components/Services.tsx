@@ -20,8 +20,6 @@ const groups = [
     items: [
       'Limpieza de motor',
       'Descontaminación de pintura',
-      'Corrección de pintura',
-      'Ceramic coating',
     ],
   },
   {
@@ -34,8 +32,20 @@ const groups = [
   },
 ]
 
+const paintHighlights = [
+  {
+    title: 'Corrección de pintura',
+    body: 'Trabajo por etapas para nivelar defectos superficiales y devolver claridad y profundidad al color. Ideal antes de un sellador o ceramic coating.',
+  },
+  {
+    title: 'Ceramic coating',
+    body: 'Protección de larga duración sobre la pintura. Brillo intenso, rechazo al agua y mayor resistencia a suciedad, rayos UV y contaminación ambiental.',
+  },
+]
+
 export function Services() {
   const ref = useReveal<HTMLDivElement>()
+  const highlightsRef = useReveal<HTMLDivElement>()
 
   return (
     <section className="section services" id="servicios" aria-labelledby="servicios-title">
@@ -63,6 +73,21 @@ export function Services() {
               </ul>
             </article>
           ))}
+        </div>
+
+        <div className="paint-highlights reveal" ref={highlightsRef}>
+          <h3 className="paint-highlights__title">Corrección y cerámica</h3>
+          <p className="paint-highlights__lede">
+            Dos servicios clave para recuperar y proteger la pintura de tu vehículo.
+          </p>
+          <div className="paint-highlights__grid">
+            {paintHighlights.map((item) => (
+              <article className="paint-highlight" key={item.title}>
+                <h4 className="paint-highlight__title">{item.title}</h4>
+                <p className="paint-highlight__body">{item.body}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>

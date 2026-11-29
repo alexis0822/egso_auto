@@ -31,3 +31,7 @@ export function buildWhatsAppUrl(fields: QuoteFields): string {
   const text = encodeURIComponent(buildQuoteMessage(fields))
   return `https://wa.me/${WHATSAPP_PHONE}?text=${text}`
 }
+
+export function buildDirectWhatsAppUrl(): string {
+  return `https://wa.me/${WHATSAPP_PHONE}`
+}

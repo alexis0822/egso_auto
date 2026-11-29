@@ -1,9 +1,8 @@
 import { useId, useMemo, useState, type FormEvent } from 'react'
-import { buildQuoteMessage, buildWhatsAppUrl } from '../whatsapp'
+import { buildDirectWhatsAppUrl, buildQuoteMessage, buildWhatsAppUrl } from '../whatsapp'
 import { useReveal } from '../hooks/useReveal'
 
 const serviceOptions = [
-  '',
   'Lavado básico interior y exterior',
   'Lavado detallado interior y exterior',
   'Shampoo de interiores',
@@ -15,6 +14,7 @@ const serviceOptions = [
   'Restauración de faros',
   'Restauración de plásticos',
   'Pulido de cristales',
+  'Oferta Pa Que Brille',
   'Otro / combinación',
 ]
 
@@ -28,9 +28,12 @@ export function QuoteForm() {
   const fields = useMemo(() => ({ vehicle, service, town }), [vehicle, service, town])
   const preview = useMemo(() => buildQuoteMessage(fields), [fields])
   const whatsappUrl = useMemo(() => buildWhatsAppUrl(fields), [fields])
+  const directWhatsAppUrl = useMemo(() => buildDirectWhatsAppUrl(), [])
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+    const form = event.currentTarget
+    if (!form.reportValidity()) return
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer')
   }
 
@@ -44,8 +47,11 @@ export function QuoteForm() {
               Habla con nosotros
             </h2>
             <p className="section__intro">
-              Completa lo que quieras. Abrimos WhatsApp con un mensaje en español listo para
-              revisar y editar. No enviamos nada por ti ni guardamos tu información.
+              Completa todos los campos y se abrirá WhatsApp con el mensaje listo para enviar.
+            </p>
+            <p className="quote-hours">
+              <span className="quote-hours__label">Horario</span>
+              Lunes a sábado · 7:00 a.m. – 7:00 p.m.
             </p>
             <p className="quote-note">Vista previa del mensaje:</p>
             <pre className="quote-preview" aria-live="polite">
@@ -53,11 +59,9 @@ export function QuoteForm() {
             </pre>
           </div>
 
-          <form className="quote-form" onSubmit={onSubmit} noValidate>
+          <form className="quote-form" onSubmit={onSubmit}>
             <div className="field">
-              <label htmlFor={`${formId}-vehicle`}>
-                Vehículo <span className="optional">(opcional)</span>
-              </label>
+              <label htmlFor={`${formId}-vehicle`}>Vehículo</label>
               <input
                 id={`${formId}-vehicle`}
                 name="vehicle"
@@ -66,21 +70,23 @@ export function QuoteForm() {
                 placeholder="Ej. Toyota Corolla 2019"
                 value={vehicle}
                 onChange={(event) => setVehicle(event.target.value)}
+                required
               />
             </div>
 
             <div className="field">
-              <label htmlFor={`${formId}-service`}>
-                Servicio <span className="optional">(opcional)</span>
-              </label>
+              <label htmlFor={`${formId}-service`}>Servicio</label>
               <select
                 id={`${formId}-service`}
                 name="service"
                 value={service}
                 onChange={(event) => setService(event.target.value)}
+                required
               >
-                <option value="">Selecciona un servicio</option>
-                {serviceOptions.filter(Boolean).map((option) => (
+                <option value="" disabled>
+                  Selecciona un servicio
+                </option>
+                {serviceOptions.map((option) => (
                   <option key={option} value={option}>
                     {option}
                   </option>
@@ -89,9 +95,7 @@ export function QuoteForm() {
             </div>
 
             <div className="field">
-              <label htmlFor={`${formId}-town`}>
-                Pueblo <span className="optional">(opcional)</span>
-              </label>
+              <label htmlFor={`${formId}-town`}>Pueblo</label>
               <input
                 id={`${formId}-town`}
                 name="town"
@@ -100,6 +104,7 @@ export function QuoteForm() {
                 placeholder="Ej. Mayagüez"
                 value={town}
                 onChange={(event) => setTown(event.target.value)}
+                required
               />
             </div>
 
@@ -107,11 +112,11 @@ export function QuoteForm() {
               Cotiza por WhatsApp
             </button>
             <p className="quote-note">
-              También puedes{' '}
-              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-                abrir el enlace directo
-              </a>
-              .
+              Tienes otro tipo de pregunta,{' '}
+              <a href={directWhatsAppUrl} target="_blank" rel="noopener noreferrer">
+                presione aquí
+              </a>{' '}
+              y hablamos.
             </p>
           </form>
         </div>

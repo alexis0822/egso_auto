@@ -256,6 +256,9 @@ button {
 
 .btn.header-cta {
   display: none;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-0.4rem) scale(0.96);
 }
 
 .btn:hover {
@@ -286,6 +289,10 @@ button {
 
 .btn--block {
   width: 100%;
+}
+
+.btn--pill {
+  border-radius: 999px;
 }
 
 .btn__icon {
@@ -552,6 +559,213 @@ button {
   background: var(--red);
 }
 
+.paint-highlights {
+  margin-top: var(--space-xl);
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--line);
+}
+
+.paint-highlights__title {
+  margin: 0 0 var(--space-sm);
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 5vw, 2.4rem);
+  letter-spacing: 0.04em;
+}
+
+.paint-highlights__lede {
+  margin: 0 0 var(--space-lg);
+  max-width: 36rem;
+  color: var(--white-muted);
+}
+
+.paint-highlights__grid {
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.paint-highlight {
+  background: var(--black);
+  padding: var(--space-lg) var(--space-md);
+}
+
+.paint-highlight__title {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  letter-spacing: 0.04em;
+  color: var(--red);
+}
+
+.paint-highlight__body {
+  margin: 0;
+  color: var(--white-muted);
+  font-size: 0.95rem;
+  max-width: 36rem;
+}
+
+.offer {
+  background: var(--black);
+}
+
+.offer-panel {
+  display: grid;
+  gap: var(--space-xl);
+  padding: var(--space-lg);
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(145deg, rgba(227, 28, 35, 0.16), transparent 42%),
+    var(--black-soft);
+}
+
+.offer-panel__badge {
+  display: inline-block;
+  margin: 0 0 var(--space-md);
+  padding: 0.35rem 0.75rem;
+  background: var(--red);
+  color: var(--white);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.offer-panel__title {
+  margin: 0 0 var(--space-sm);
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 9vw, 4rem);
+  line-height: 0.95;
+  letter-spacing: 0.04em;
+}
+
+.offer-panel__title em {
+  font-style: italic;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.78em;
+  letter-spacing: 0.02em;
+  vertical-align: baseline;
+}
+
+.offer-panel__title span {
+  color: var(--red);
+  font-style: italic;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 0.92em;
+}
+
+.offer-panel__intro {
+  margin-bottom: var(--space-lg);
+}
+
+.offer-panel__includes-label,
+.offer-panel__vehicles-label {
+  margin: 0 0 var(--space-sm);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.offer-panel__list {
+  margin: 0 0 var(--space-lg);
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.offer-panel__list li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-weight: 600;
+  font-size: 0.98rem;
+}
+
+.offer-panel__list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 0.45rem;
+  height: 2px;
+  background: var(--red);
+}
+
+.offer-panel__vehicles {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.15rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--white-muted);
+}
+
+.offer-panel__sep {
+  margin-inline: 0.45rem;
+  color: var(--red);
+  font-weight: 700;
+}
+
+.offer-panel__aside {
+  display: grid;
+  gap: var(--space-md);
+  align-content: start;
+}
+
+.offer-panel__price {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: 999px;
+  background: var(--red);
+  text-align: center;
+}
+
+.offer-panel__price-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.offer-panel__price-value {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 10vw, 3.4rem);
+  line-height: 1;
+  letter-spacing: 0.04em;
+}
+
+.offer-panel__phone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-decoration: none;
+  color: var(--white);
+}
+
+.offer-panel__phone svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  color: var(--red);
+}
+
+.offer-panel__phone:hover {
+  color: var(--red);
+}
+
 .gallery {
   background: var(--black);
 }
@@ -746,13 +960,6 @@ button {
   color: var(--white-muted);
 }
 
-.field .optional {
-  font-weight: 400;
-  text-transform: none;
-  letter-spacing: 0;
-  color: rgba(184, 184, 184, 0.75);
-}
-
 .field input,
 .field select {
   min-height: 3rem;
@@ -788,6 +995,26 @@ button {
   margin: 0;
   font-size: 0.85rem;
   color: var(--white-muted);
+}
+
+.quote-hours {
+  margin: 0 0 var(--space-lg);
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--red);
+  background: rgba(11, 11, 11, 0.45);
+  font-size: 0.95rem;
+  color: var(--white);
+}
+
+.quote-hours__label {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--red);
 }
 
 .contact {
@@ -879,6 +1106,17 @@ button {
   }
 }
 
+@keyframes header-cta-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.45rem) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 @media (min-width: 720px) {
   .nav-toggle {
     display: none;
@@ -910,16 +1148,34 @@ button {
     white-space: nowrap;
   }
 
-  .btn.header-cta {
+  .btn.header-cta.is-visible {
     display: inline-flex;
     flex-shrink: 0;
     min-height: 2.5rem;
     padding: 0.5rem 0.95rem;
     font-size: 0.82rem;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+    animation: header-cta-in 0.45s var(--ease-out) both;
   }
 
   .service-grid {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .paint-highlights__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .paint-highlight {
+    padding: var(--space-xl) var(--space-lg);
+  }
+
+  .offer-panel {
+    grid-template-columns: 1.35fr 0.85fr;
+    align-items: center;
+    padding: var(--space-xl);
   }
 
   .gallery-carousel__stage {

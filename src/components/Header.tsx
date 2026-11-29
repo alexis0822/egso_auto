@@ -1,8 +1,8 @@
 import { useEffect, useId, useState } from 'react'
-import { buildWhatsAppUrl } from '../whatsapp'
 
 const links = [
   { href: '#servicios', label: 'Servicios' },
+  { href: '#oferta', label: 'Oferta' },
   { href: '#galeria', label: 'Galería' },
   { href: '#proceso', label: 'Proceso' },
   { href: '#cotizar', label: 'Cotizar' },
@@ -12,6 +12,7 @@ const links = [
 export function Header() {
   const [open, setOpen] = useState(false)
   const [isMobileNav, setIsMobileNav] = useState(false)
+  const [pastHero, setPastHero] = useState(false)
   const navId = useId()
 
   useEffect(() => {
@@ -39,6 +40,25 @@ export function Header() {
       document.body.style.overflow = ''
     }
   }, [open, isMobileNav])
+
+  useEffect(() => {
+    const hero = document.getElementById('inicio')
+    if (!hero) return
+
+    const headerOffset = Math.round(
+      parseFloat(getComputedStyle(document.documentElement).fontSize) * 4.25,
+    )
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setPastHero(!entry.isIntersecting)
+      },
+      { rootMargin: `-${headerOffset}px 0px 0px 0px`, threshold: 0 },
+    )
+
+    observer.observe(hero)
+    return () => observer.disconnect()
+  }, [])
 
   const close = () => setOpen(false)
 
@@ -88,10 +108,9 @@ export function Header() {
         </nav>
 
         <a
-          className="btn btn--primary header-cta"
-          href={buildWhatsAppUrl({ vehicle: '', service: '', town: '' })}
-          target="_blank"
-          rel="noopener noreferrer"
+          className={`btn btn--primary header-cta${pastHero ? ' is-visible' : ''}`}
+          href="#cotizar"
+          onClick={close}
         >
           Cotiza por WhatsApp
         </a>
