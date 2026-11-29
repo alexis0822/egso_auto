@@ -27,8 +27,8 @@ export default function App() {
       </main>
       <footer className="site-footer">
         <div className="site-footer__inner">
-          <p>© {new Date().getFullYear()} E.G.S.O. Auto Wash & Detailing — demo privada</p>
-          <p>La diferencia está en los detalles.</p>
+          <p>© {new Date().getFullYear()} E.G.S.O. Auto Wash & Detailing</p>
+          <p>Pagina web creada por AJNL Development.</p>
         </div>
       </footer>
     </>
