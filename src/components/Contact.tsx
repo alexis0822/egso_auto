@@ -19,7 +19,7 @@ export function Contact() {
           </p>
           <img
             className="contact__logo"
-            src="/logo-egso.png"
+            src={`${import.meta.env.BASE_URL}logo-egso.png`}
             alt="E.G.S.O. Auto Wash & Detailing"
             width={971}
             height={720}

@@ -48,7 +48,7 @@ export function Header() {
         <a className="brand-mark" href="#inicio" onClick={close}>
           <img
             className="brand-mark__logo"
-            src="/logo-egso.png"
+            src={`${import.meta.env.BASE_URL}logo-egso.png`}
             alt="E.G.S.O. Auto Wash & Detailing"
             width={971}
             height={720}

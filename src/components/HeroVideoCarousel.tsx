@@ -75,7 +75,7 @@ export function HeroVideoCarousel() {
             videoRefs.current[index] = node
           }}
           className={`hero-carousel__video${index === active ? ' is-active' : ''}`}
-          src={src}
+          src={`${import.meta.env.BASE_URL}${src.slice(1)}`}
           muted
           playsInline
           preload={index === 0 || index === active ? 'auto' : 'metadata'}

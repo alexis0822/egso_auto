@@ -178,7 +178,7 @@ export function Gallery() {
                 aria-hidden={index !== active}
               >
                 <img
-                  src={slide.src}
+                  src={`${import.meta.env.BASE_URL}${slide.src.slice(1)}`}
                   alt={slide.alt}
                   width={1440}
                   height={1920}
