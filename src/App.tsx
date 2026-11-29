@@ -5,6 +5,7 @@ import { Hero } from './components/Hero'
 import { Offer } from './components/Offer'
 import { Process } from './components/Process'
 import { QuoteForm } from './components/QuoteForm'
+import { Reviews } from './components/Reviews'
 import { Services } from './components/Services'
 
 export default function App() {
@@ -19,6 +20,7 @@ export default function App() {
         <Services />
         <Offer />
         <Gallery />
+        <Reviews />
         <Process />
         <QuoteForm />
         <Contact />

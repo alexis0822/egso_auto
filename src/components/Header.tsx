@@ -4,6 +4,7 @@ const links = [
   { href: '#servicios', label: 'Servicios' },
   { href: '#oferta', label: 'Oferta' },
   { href: '#galeria', label: 'Galería' },
+  { href: '#resenas', label: 'Reseñas' },
   { href: '#proceso', label: 'Proceso' },
   { href: '#cotizar', label: 'Cotizar' },
   { href: '#contacto', label: 'Contacto' },
