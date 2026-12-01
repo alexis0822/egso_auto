@@ -17,6 +17,7 @@ export function Contact() {
             Detailing móvil en el oeste de Puerto Rico. Escríbenos o síguenos para ver el trabajo
             en acción.
           </p>
+          <p className="contact__credential">Certified Automotive Detailer</p>
           <img
             className="contact__logo"
             src={`${import.meta.env.BASE_URL}logo-egso.png`}
